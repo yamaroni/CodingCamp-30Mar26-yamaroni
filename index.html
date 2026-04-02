@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense & Budget Visualizer</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Expense & Budget Visualizer</h1>
+      <div class="balance-display">
+        <span class="balance-label">Total Expense:</span>
+        <span class="balance-amount" id="balance">$0.00</span>
+      </div>
+    </header>
+    
+    <main>
+      <section class="input-section">
+        <h2>Add Transaction</h2>
+        <form id="transaction-form">
+          <input type="text" id="item-input" placeholder="Item Name" required>
+          <input type="number" id="amount-input" placeholder="Amount" step="0.01" required>
+          <select id="category-input" required>
+            <option value="">Select Category</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Fun">Fun</option>
+          </select>
+          <button type="submit">Add Transaction</button>
+        </form>
+        <div class="error-message" id="error-message"></div>
+      </section>
+      
+      <section class="visualization-section">
+        <h2>Spending Distribution</h2>
+        <canvas id="spending-chart"></canvas>
+      </section>
+      
+      <section class="list-section">
+        <h2>Transaction History</h2>
+        <div class="transaction-list" id="transaction-list">
+          <!-- Transactions rendered here -->
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

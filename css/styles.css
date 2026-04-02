@@ -1,0 +1,385 @@
+/* ===================================
+   Reset and Base Styles
+   =================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ===================================
+   Layout - Container
+   =================================== */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* ===================================
+   Header - Title and Balance
+   =================================== */
+
+header {
+  background: linear-gradient(135deg, #F44336 0%, #00BCD4 100%);
+  color: #ffffff;
+  padding: 30px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.balance-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+}
+
+.balance-label {
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.balance-amount {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+/* ===================================
+   Main Content Layout
+   =================================== */
+
+main {
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+
+section {
+  background: #f8f9fa;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+section h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #667eea;
+}
+
+/* ===================================
+   Form - Input Section
+   =================================== */
+
+.input-section {
+  background: #ffffff;
+  border: 2px solid #e9ecef;
+}
+
+#transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#transaction-form input,
+#transaction-form select {
+  padding: 12px 15px;
+  font-size: 1rem;
+  border: 2px solid #e9ecef;
+  border-radius: 6px;
+  transition: border-color 0.3s ease;
+  font-family: inherit;
+}
+
+#transaction-form input:focus,
+#transaction-form select:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+#transaction-form input::placeholder {
+  color: #adb5bd;
+}
+
+#transaction-form select {
+  cursor: pointer;
+  background-color: #ffffff;
+}
+
+#transaction-form button {
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#transaction-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+#transaction-form button:active {
+  transform: translateY(0);
+}
+
+/* ===================================
+   Transaction List
+   =================================== */
+
+.list-section {
+  background: #ffffff;
+  border: 2px solid #e9ecef;
+}
+
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border-left: 4px solid #667eea;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.transaction-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.transaction-item.Food {
+  border-left-color: #FF6384;
+}
+
+.transaction-item.Transport {
+  border-left-color: #36A2EB;
+}
+
+.transaction-item.Fun {
+  border-left-color: #FFCE56;
+}
+
+.transaction-info {
+  flex: 1;
+}
+
+.transaction-item-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.transaction-category {
+  font-size: 0.875rem;
+  color: #6c757d;
+  display: inline-block;
+  padding: 2px 8px;
+  background: #e9ecef;
+  border-radius: 4px;
+}
+
+.transaction-amount {
+  font-weight: 700;
+  font-size: 1.125rem;
+  margin: 0 15px;
+}
+
+.transaction-amount.positive {
+  color: #28a745;
+}
+
+.transaction-amount.negative {
+  color: #dc3545;
+}
+
+.delete-btn {
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #dc3545;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: #c82333;
+  transform: scale(1.05);
+}
+
+.delete-btn:active {
+  transform: scale(0.95);
+}
+
+/* ===================================
+   Chart Section
+   =================================== */
+
+.visualization-section {
+  background: #ffffff;
+  border: 2px solid #e9ecef;
+}
+
+#spending-chart {
+  max-width: 400px;
+  margin: 0 auto;
+  display: block;
+}
+
+/* ===================================
+   Utility Classes
+   =================================== */
+
+.error-message {
+  margin-top: 15px;
+  padding: 12px;
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  display: none;
+}
+
+.error-message.show {
+  display: block;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6c757d;
+  font-size: 1rem;
+}
+
+.empty-state::before {
+  content: "📝";
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ===================================
+   Responsive Design - Mobile
+   =================================== */
+
+@media (min-width: 768px) {
+  main {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .input-section {
+    grid-column: 1 / -1;
+  }
+  
+  #transaction-form {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  
+  #transaction-form input,
+  #transaction-form select {
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  #transaction-form button {
+    flex: 0 0 auto;
+    min-width: 150px;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    padding: 10px;
+  }
+  
+  header {
+    padding: 20px;
+  }
+  
+  header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .balance-display {
+    flex-direction: column;
+    gap: 5px;
+    font-size: 1rem;
+  }
+  
+  .balance-amount {
+    font-size: 1.25rem;
+  }
+  
+  main {
+    padding: 15px;
+    gap: 20px;
+  }
+  
+  section {
+    padding: 15px;
+  }
+  
+  section h2 {
+    font-size: 1.25rem;
+  }
+  
+  .transaction-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .transaction-amount {
+    margin: 0;
+  }
+  
+  .delete-btn {
+    align-self: flex-end;
+  }
+}
